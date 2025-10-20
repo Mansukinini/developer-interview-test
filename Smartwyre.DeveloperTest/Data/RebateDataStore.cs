@@ -2,7 +2,7 @@
 
 namespace Smartwyre.DeveloperTest.Data;
 
-public class RebateDataStore
+public class RebateDataStore : IRebateDataStore
 {
     public Rebate GetRebate(string rebateIdentifier)
     {
@@ -13,5 +13,10 @@ public class RebateDataStore
     public void StoreCalculationResult(Rebate account, decimal rebateAmount)
     {
         // Update account in database, code removed for brevity
+    }
+
+    public void StoreCalculationResult(RebateCalculation calculation)
+    {
+        throw new System.NotImplementedException();
     }
 }
